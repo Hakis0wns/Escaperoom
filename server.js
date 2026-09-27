@@ -6,29 +6,48 @@ const app = express();
 const server = http.createServer(app);
 const io = new Server(server);
 
+let gameState = {
+    started: false,
+    startTime: null,
+    duration: 0,
+    hint: ""
+};
+
 app.use(express.static("public"));
 
 io.on("connection", (socket) => {
     console.log("A computer connected");
 
+    socket.emit("gameState", gameState);
+
     socket.on("hint", (hint) => {
         console.log("hint received:", hint);
 
+        gameState.hint = hint;
+
         io.emit("hint", hint);
     });
-    
+
     socket.on("clearHint", () => {
-    io.emit("clearHint");
-});
+        gameState.hint = "";
+
+        io.emit("clearHint");
+    });
 
     socket.on("startGame", (duration) => {
-
         const startTime = Date.now();
+
+        gameState.started = true;
+        gameState.startTime = startTime;
+        gameState.duration = duration;
+        gameState.hint = "";
 
         io.emit("gameStarted", {
             startTime: startTime,
             duration: duration
         });
+
+        io.emit("clearHint");
     });
 });
 

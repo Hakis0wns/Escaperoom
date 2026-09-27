@@ -29,6 +29,27 @@ socket.on("gameStarted", (game) => {
     timerInterval = setInterval(updateTimer, 250);
 });
 
+socket.on("gameState", (state) => {
+    if (state.hint !== "") {
+        message.textContent = state.hint;
+    } else {
+        message.textContent = "Waiting for hint...";
+    }
+
+    if (state.started) {
+        startTime = state.startTime;
+        duration = state.duration;
+
+        if (timerInterval !== null) {
+            clearInterval(timerInterval);
+        }
+
+        updateTimer();
+
+        timerInterval = setInterval(updateTimer, 250);
+    }
+});
+
 function updateTimer() {
 
     const elapsed = Math.floor((Date.now() - startTime) / 1000);

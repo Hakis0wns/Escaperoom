@@ -3,33 +3,50 @@ const socket = io();
 const message = document.getElementById("message");
 const timer = document.getElementById("timer");
 
-socket.on("testMessage", (text) => {
+let timerInterval = null;
+let startTime = null;
+let duration = null;
+
+socket.on("hint", (text) => {
     message.textContent = text;
+});
+socket.on("clearHint", () => {
+    message.textContent = "";
 });
 
 socket.on("gameStarted", (game) => {
 
+    // Stop the previous timer
+    if (timerInterval !== null) {
+        clearInterval(timerInterval);
+    }
 
-    const startTime = game.startTime;
-    const duration = game.duration;
+    startTime = game.startTime;
+    duration = game.duration;
 
-    const timerInterval = setInterval(() => {
+    updateTimer();
 
-        const elapsed = Math.floor((Date.now() - startTime) / 1000);
-        const remaining = duration - elapsed;
-
-        if (remaining <= 0) {
-            timer.textContent = "00:00";
-            clearInterval(timerInterval);
-            return;
-        }
-
-        const minutes = Math.floor(remaining / 60);
-        const seconds = remaining % 60;
-
-        timer.textContent =
-            String(minutes).padStart(2, "0") + ":" +
-            String(seconds).padStart(2, "0");
-
-    }, 1000);
+    timerInterval = setInterval(updateTimer, 250);
 });
+
+function updateTimer() {
+
+    const elapsed = Math.floor((Date.now() - startTime) / 1000);
+    const remaining = duration - elapsed;
+
+    if (remaining <= 0) {
+        timer.textContent = "00:00";
+
+        clearInterval(timerInterval);
+        timerInterval = null;
+
+        return;
+    }
+
+    const minutes = Math.floor(remaining / 60);
+    const seconds = remaining % 60;
+
+    timer.textContent =
+        String(minutes).padStart(2, "0") + ":" +
+        String(seconds).padStart(2, "0");
+}

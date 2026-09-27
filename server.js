@@ -11,11 +11,15 @@ app.use(express.static("public"));
 io.on("connection", (socket) => {
     console.log("A computer connected");
 
-    socket.on("testMessage", (message) => {
-        console.log("Message received:", message);
+    socket.on("hint", (hint) => {
+        console.log("hint received:", hint);
 
-        io.emit("testMessage", message);
+        io.emit("hint", hint);
     });
+    
+    socket.on("clearHint", () => {
+    io.emit("clearHint");
+});
 
     socket.on("startGame", (duration) => {
 

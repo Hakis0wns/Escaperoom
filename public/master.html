@@ -8,13 +8,19 @@
 
     <h1>Game Master</h1>
 
-    <h2>Game Timer</h2>
+    <h2 id="timer">00:00</h2>
+
+    <label for="timeInput">Game time (minutes):</label>
+
+    <input id="timeInput" type="number" value="60" min="1">
 
     <button id="startButton">START GAME</button>
+
 
     <input id="messageInput" type="text" placeholder="Write something">
 
     <button id="sendButton">SEND</button>
+    <button id="clearButton">CLEAR HINT</button>
 
     <script src="/socket.io/socket.io.js"></script>
     <script src="master.js"></script>

@@ -1,29 +1,37 @@
 <!DOCTYPE html>
 <html>
+
 <head>
     <title>Escape Room - Game Master</title>
+    <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
+    <div class="container">
+        <h1>Pakopaikka - Game Master</h1>
 
-    <h1>Game Master</h1>
+        <h2 id="timer">00:00</h2>
 
-    <h2 id="timer">00:00</h2>
+        <label for="timeInput">Game time (minutes):</label>
 
-    <label for="timeInput">Game time (minutes):</label>
+        <input id="timeInput" type="number" value="60" min="1">
 
-    <input id="timeInput" type="number" value="60" min="1">
+        <button id="startButton">START GAME</button>
 
-    <button id="startButton">START GAME</button>
+        <div class="section">
 
 
-    <input id="messageInput" type="text" placeholder="Write something">
+            <input id="messageInput" type="text" placeholder="Write something">
 
-    <button id="sendButton">SEND</button>
-    <button id="clearButton">CLEAR HINT</button>
+            <button id="sendButton">SEND</button>
+            <button id="clearButton">CLEAR HINT</button>
+
+        </div>
+    </div>
 
     <script src="/socket.io/socket.io.js"></script>
     <script src="master.js"></script>
 
 </body>
+
 </html>

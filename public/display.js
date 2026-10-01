@@ -33,7 +33,7 @@ socket.on("gameState", (state) => {
     if (state.hint !== "") {
         message.textContent = state.hint;
     } else {
-        message.textContent = "Waiting for hint...";
+        message.textContent = "";
     }
 
     if (state.started) {

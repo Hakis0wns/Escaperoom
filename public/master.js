@@ -21,6 +21,9 @@ sendButton.addEventListener("click", () => {
 clearButton.addEventListener("click", () => {
     socket.emit("clearHint");
 });
+socket.on("clearHint", () => {
+    messageInput.value = "";
+});
 
 startButton.addEventListener("click", () => {
 
@@ -44,6 +47,21 @@ socket.on("gameStarted", (game) => {
     updateTimer();
 
     timerInterval = setInterval(updateTimer, 250);
+});
+
+socket.on("gameState", (state) => {
+    if (state.started) {
+        startTime = state.startTime;
+        duration = state.duration;
+
+        if (timerInterval !== null) {
+            clearInterval(timerInterval);
+        }
+
+        updateTimer();
+
+        timerInterval = setInterval(updateTimer, 250);
+    }
 });
 
 function updateTimer() {

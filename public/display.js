@@ -49,6 +49,19 @@ socket.on("gameState", (state) => {
         timerInterval = setInterval(updateTimer, 250);
     }
 });
+socket.on("gameStopped", (game) => {
+    if (timerInterval !== null) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+    }
+
+    const minutes = Math.floor(game.remaining / 60);
+    const seconds = game.remaining % 60;
+
+    timer.textContent =
+        String(minutes).padStart(2, "0") + ":" +
+        String(seconds).padStart(2, "0");
+});
 
 function updateTimer() {
 

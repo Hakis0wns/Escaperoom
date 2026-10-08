@@ -49,6 +49,21 @@ io.on("connection", (socket) => {
 
         io.emit("clearHint");
     });
+    socket.on("stopGame", () => {
+        if (!gameState.started) {
+            return;
+        }
+
+        const elapsed = Math.floor((Date.now() - gameState.startTime) / 1000);
+        const remaining = Math.max(0, gameState.duration - elapsed);
+
+        gameState.started = false;
+        gameState.remaining = remaining;
+
+        io.emit("gameStopped", {
+            remaining: remaining
+        });
+    });
 });
 
 server.listen(3000, () => {

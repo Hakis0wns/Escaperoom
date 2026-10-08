@@ -8,6 +8,7 @@ const sendButton = document.getElementById("sendButton");
 const startButton = document.getElementById("startButton");
 const timer = document.getElementById("timer");
 const clearButton = document.getElementById("clearButton");
+const stopButton = document.getElementById("stopButton");
 
 let timerInterval = null;
 let startTime = null;
@@ -20,6 +21,9 @@ sendButton.addEventListener("click", () => {
 });
 clearButton.addEventListener("click", () => {
     socket.emit("clearHint");
+});
+stopButton.addEventListener("click", () => {
+    socket.emit("stopGame");
 });
 socket.on("clearHint", () => {
     messageInput.value = "";
@@ -62,6 +66,19 @@ socket.on("gameState", (state) => {
 
         timerInterval = setInterval(updateTimer, 250);
     }
+});
+socket.on("gameStopped", (game) => {
+    if (timerInterval !== null) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+    }
+
+    const minutes = Math.floor(game.remaining / 60);
+    const seconds = game.remaining % 60;
+
+    timer.textContent =
+        String(minutes).padStart(2, "0") + ":" +
+        String(seconds).padStart(2, "0");
 });
 
 function updateTimer() {
